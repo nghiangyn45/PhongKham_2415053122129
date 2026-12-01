@@ -29,4 +29,12 @@ object LichHenHelper {
 
         return bs.dsKhungGio.filter { it !in daDat }
     }
+    fun locBacSi(ds: List<BacSi>, chuyenKhoa: String): List<BacSi> {
+        val danhSachLoc = if (chuyenKhoa == "Tất cả") {
+            ds
+        } else {
+            ds.filter { it.chuyenKhoa == chuyenKhoa }
+        }
+        return danhSachLoc.sortedBy { it.hoTen }
+    }
 }
